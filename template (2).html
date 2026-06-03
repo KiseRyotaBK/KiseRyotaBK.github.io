@@ -1,0 +1,213 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIIRO DEV HUB</title>
+    
+    <script>
+        function showPage(pageId) {
+            console.log("Switching to:", pageId);
+            const pages = document.getElementsByClassName('content-window');
+            for (let i = 0; i < pages.length; i++) {
+                pages[i].style.display = 'none';
+            }
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.style.display = 'block';
+            }
+            window.scrollTo(0,0);
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #eeeeee;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .main-card {
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+
+        .content-window { display: none; }
+        #home-page { display: block; }
+
+        button, .social-link {
+            background-color: #2b2b2b;
+            color: white;
+            border: 1px solid #444;
+            padding: 14px;
+            margin: 8px 0;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.2s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+
+        button:hover, .social-link:hover {
+            background-color: #3d3d3d;
+            border-color: #f1c40f;
+        }
+
+        .back-btn { background-color: #442222; margin-top: 15px; }
+        .back-btn:hover { background-color: #663333; }
+
+        h1 { color: #f1c40f; margin-bottom: 20px; }
+        h2 { color: #ffffff; margin-bottom: 15px; font-size: 1.2em; }
+        p { font-size: 14px; color: #bbb; line-height: 1.5; }
+
+        .preview-img {
+            width: 100%;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #333;
+            background-color: #000;
+            aspect-ratio: 16/9;
+            object-fit: contain;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            background: #27ae60;
+            color: white;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .feature-list {
+            text-align: left; 
+            background: #222; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-bottom: 15px; 
+            font-size: 13px;
+        }
+        .feature-list p {
+            margin: 6px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
+        <div id="home-page" class="content-window">
+            <div class="status-badge">ALL EXAMS DONE ✓</div>
+            <h1>KIIRO DEV</h1>
+            <button onclick="showPage('selection-page')">МЕНЮ ПРОЕКТОВ</button>
+            <button onclick="showPage('social-page')">СОЦ. СЕТИ</button>
+        </div>
+
+        <!-- МЕНЮ ВЫБОРА РАЗДЕЛОВ -->
+        <div id="selection-page" class="
+
+
+content-window">
+            <h2>РАЗДЕЛЫ</h2>
+            <button onclick="showPage('games-page')">🕹️ ИГРЫ</button>
+            <button onclick="showPage('textures-page')">🎨 ТЕКСТУРЫ</button>
+            <button onclick="showPage('mods-page')">🛠️ МОДЫ</button>
+            <button class="back-btn" onclick="showPage('home-page')">НАЗАД</button>
+        </div>
+
+        <!-- КАТЕГОРИЯ: ИГРЫ -->
+        <div id="games-page" class="content-window">
+            <h2>ИГРЫ</h2>
+            <button onclick="showPage('game-mars-page')">MARS PROJECT</button>
+            <button class="back-btn" onclick="showPage('selection-page')">НАЗАД</button>
+        </div>
+
+        <!-- СТРАНИЦА: MARS PROJECT (ИГРА) -->
+        <div id="game-mars-page" class="content-window">
+            <h2>MARS PROJECT</h2>
+            <img src="mars.png" alt="Mars Preview" class="preview-img">
+            <p>Игра на движке Godot. Исследование красной планеты, выживание и альфа-тест.</p>
+            <button class="back-btn" onclick="showPage('games-page')">НАЗАД</button>
+        </div>
+
+        <!-- КАТЕГОРИЯ: ТЕКСТУРЫ -->
+        <div id="textures-page" class="content-window">
+            <h2>ТЕКСТУРЫ</h2>
+            <button onclick="showPage('kiiro-pack-page')">KIIRO CLEAN PACK [1.21.11]</button>
+            <button onclick="showPage('txt-necklace-page')">ОЖЕРЕЛЬЕ ИЗ СУХОЖИЛИЙ</button>
+            <button class="back-btn" onclick="showPage('selection-page')">НАЗАД</button>
+        </div>
+
+        <!-- СТРАНИЦА: РЕСУРСПАК KIIRO CLEAN PACK -->
+        <div id="kiiro-pack-page" class="content-window">
+            <h2>KIIRO CLEAN PACK</h2>
+            <div class="status-badge" style="background:#f1c40f; color:#000;">MC 1.21.11</div>
+            
+            <!-- Сюда можешь закинуть скриншот травы или руд, назвав его pack_preview.png -->
+            <img src="pack_preview.png" alt="Clean Pack Preview" class="preview-img">
+            
+            <div class="feature-list">
+                <p style="color: #fff; font-weight: bold;">ОПТИМИЗАЦИЯ И УДОБСТВО:</p>
+                <p>• <b>Low Fire:</b> Низкий огонь для максимального обзора в бою.</p>
+                <p>• <b>Full Grass Block:</b> Чистая трава (бока и верх) без ряби земли.</p>
+                <p>• <b>Outlined Ores:</b> Яркая обводка блоков руды для легкого поиска.</p>
+                <p>• <b>Custom HUD:</b> Измененные текстуры полосок здоровья, брони и голода.</p>
+            </div>
+
+            <!-- Замени ссылку в href ниже на ссылку от своего Яндекс.Диска или Гугл Диска -->
+            <a href="https://drive.google.com/file/d/1uJhoFlSSgyxtkVgHnjd7c8QxO38aqlPA/view?usp=drive_link" target="_blank" class="social-link" style="border-color: #27ae60; background: #1e3f20;">СКАЧАТЬ (.ZIP)</a>
+            <button class="back-btn" onclick="showPage('textures-page')">НАЗАД</button>
+        </div>
+
+        <!-- СТРАНИЦА: ОЖЕРЕЛЬЕ -->
+        <div id="txt-necklace-page" class="content-window">
+            <h2>ОЖЕРЕЛЬЕ</h2>
+            <img src="necklace.jpg" alt="Necklace Texture" class="preview-img">
+            <p>Сделано из 4 сухожилий и 1 клыка. Уникальный предмет для крафта.</p>
+            <button class="back-btn" onclick="showPage('textures-page')">НАЗАД</button>
+        </div>
+
+        <!-- КАТЕГОРИЯ: МОДЫ -->
+        <div id="mods-page" class="content-window">
+            <h2>МОДЫ (В РАЗРАБОТКЕ)</h2>
+            <p>Тут скоро появятся пушки: ТТ, Глок, патроны и кастомные механики.</p>
+            <button class="back-btn" onclick="showPage('selection-page')">НАЗАД</button>
+        </div>
+
+        <!-- СОЦ. СЕТИ -->
+        <div id="social-page" class="content-window">
+            <h2>КОНТАКТЫ</h2>
+            <a href="https://t.me/kiiro_games" target="_blank" class="social-link" style="border-color:#0088cc">TELEGRAM</a>
+            <a href="https://max.ru/join/ONIGgNi-QTJJrS_FU9tsLQDtEbgiSswG_huEdBOm5WQ" target="_blank" class="social-link" style="border-color:#555">МАКС (FORCED)</a>
+            <button class="back-btn" onclick="showPage('home-page')">НАЗАД</button>
+        </div>
+
+    </div>
+
+</body>
+</html>
